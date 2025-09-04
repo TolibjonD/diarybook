@@ -1,0 +1,166 @@
+<div class="max-w-2xl mx-auto">
+  {{#if diary}}
+    <!-- Header -->
+    <div class="mb-8">
+      <div class="flex items-center gap-4">
+        <a
+          href="/diary/{{diary.id}}"
+          class="inline-flex items-center gap-2 text-rose-600 hover:text-rose-700 transition-colors duration-200"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            class="w-5 h-5"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"
+            />
+          </svg>
+          Back to Diary
+        </a>
+      </div>
+      <h1 class="text-3xl font-bold text-gray-900 mt-4">Edit Diary Entry</h1>
+      <p class="text-gray-600 mt-2">Update your thoughts and memories</p>
+    </div>
+
+    <!-- Edit Form Card -->
+    <div class="bg-white rounded-2xl shadow-xl border border-gray-100 p-8">
+      <form method="post" class="space-y-6">
+        <!-- Message Field -->
+        <div>
+          <label
+            for="message"
+            class="block text-sm font-medium text-gray-700 mb-3"
+          >What's on your mind?</label>
+          <textarea
+            name="message"
+            id="message"
+            rows="8"
+            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-rose-500 focus:border-rose-500 transition-colors duration-200 outline-none resize-none"
+            placeholder="Share your thoughts, feelings, or memories..."
+          >{{diary.message}}</textarea>
+        </div>
+        <!-- Current Image -->
+        {{#if diary.imageUrl}}
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-3">Current
+              Image</label>
+            <div class="relative group">
+              <div class="rounded-xl overflow-hidden border-2 border-gray-200">
+                <img
+                  src="{{diary.imageUrl}}"
+                  alt="Current diary image"
+                  class="w-full max-h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              <div
+                class="absolute inset-0 bg-black opacity-0 group-hover:opacity-20 transition-all duration-300 rounded-xl flex items-center justify-center"
+              >
+                <div
+                  class="opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                >
+                  <span class="text-white text-sm font-medium">Current Image</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        {{/if}}
+
+        <!-- Action Buttons -->
+        <input type="hidden" name="_csrf" value="{{csrfToken}}" />
+        <div class="flex items-center gap-4 pt-4">
+          <button
+            type="submit"
+            class="bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 text-white font-medium py-3 px-6 rounded-xl transition-all duration-200 hover-lift flex items-center gap-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+              class="w-5 h-5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+            <span class="text-xs md:text-sm">Save Changes</span>
+          </button>
+          <a
+            href="/diary/{{diary.id}}"
+            class="border border-gray-300 text-gray-700 font-medium py-3 px-6 rounded-xl hover:bg-gray-50 transition-all duration-200 flex items-center gap-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+              class="w-5 h-5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+            <span class="text-xs md:text-sm">Cancel</span>
+          </a>
+        </div>
+      </form>
+    </div>
+  {{else}}
+    <!-- Not Found State -->
+    <div class="text-center py-12">
+      <div
+        class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="w-8 h-8 text-gray-400"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0Zm-9 3.75h.008v.008H12v-.008Z"
+          />
+        </svg>
+      </div>
+      <h3 class="text-xl font-semibold text-gray-900 mb-2">Diary not found</h3>
+      <p class="text-gray-600 mb-6">The diary entry you're trying to edit
+        doesn't exist or has been removed.</p>
+      <a
+        href="/diary/my"
+        class="inline-flex items-center gap-2 bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 text-white font-medium py-2 px-4 rounded-lg transition-all duration-200 hover-lift"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="w-5 h-5"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"
+          />
+        </svg>
+        Back to My Diaries
+      </a>
+    </div>
+  {{/if}}
+</div>
